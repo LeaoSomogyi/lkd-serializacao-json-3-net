@@ -507,7 +507,26 @@ composes. O `textSummary` vem do jslib do k6, então o container precisa de inte
 
 ### Resultados
 
-_(preenchido após a validação local)_
+Medido em 10/12/2026 num Apple M5 (10 núcleos, 16 GB), macOS 27.2.1, Docker 29.9.3 (VM com ~8 GB), ASP.NET Core 10.0.16, MongoDB 8.3.17, k6 2.4.0, notebook na tomada.
+
+**Rodada fria e rodada quente** (uma medição de cada, no mesmo container, banco zerado antes da fria; latências em ms; `req/s` é por endpoint):
+
+| Cenário | Endpoint | avg | p50 | p95 | p99 | req/s |
+|---|---|---|---|---|---|---|
+| Frio | `GET /api/products/{id}` | 1,54 | 1,10 | 3,10 | 7,98 | 9.165 |
+| Frio | `GET /api/json/showcase` | 0,99 | 0,70 | 2,01 | 4,83 | 9.165 |
+| Frio | `POST /api/json/shipping/quote` | 1,01 | 0,71 | 2,08 | 5,17 | 9.165 |
+| Frio | `GET /api/products/stream` | 1,75 | 1,27 | 3,79 | 9,28 | 9.165 |
+| Quente | `GET /api/products/{id}` | 1,37 | 1,16 | 2,38 | 5,07 | 10.278 |
+| Quente | `GET /api/json/showcase` | 0,89 | 0,75 | 1,70 | 2,74 | 10.278 |
+| Quente | `POST /api/json/shipping/quote` | 0,91 | 0,75 | 1,71 | 2,90 | 10.278 |
+| Quente | `GET /api/products/stream` | 1,56 | 1,34 | 2,58 | 6,17 | 10.278 |
+
+**Número usado no [artigo da série](https://github.com/LeaoSomogyi/lkd-java-vs-net-posts/tree/main/posts/03-serializacao-json)** (carga inteira, os 4 endpoints juntos): mediana de 4 rodadas, cada uma em container novo, depois de 1 de warmup descartada.
+
+| req/s | p50 | p95 | p99 | req/s (mín–máx) | p99 (mín–máx) |
+|---|---|---|---|---|---|
+| 34.567 | 0,99 ms | 3,07 ms | 7,99 ms | 34.202–34.954 | 7,41–8,10 ms |
 
 ## 11. Estrutura de pastas
 
